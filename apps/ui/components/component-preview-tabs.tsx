@@ -24,10 +24,15 @@ export function ComponentPreviewTabs({
       className={cn("group relative mt-4 mb-12 flex flex-col gap-2", className)}
       {...props}
     >
-      <Tabs onValueChange={setTab} value={tab}>
+      <Tabs
+        onValueChange={(value: string | null): void => {
+          if (value) setTab(value);
+        }}
+        value={tab}
+      >
         <div className="flex items-center justify-between">
           {!hideCode && (
-            <TabsList className="bg-transparent p-0 *:data-[slot=tab-indicator]:rounded-lg *:data-[slot=tab-indicator]:bg-accent *:data-[slot=tab-indicator]:shadow-none">
+            <TabsList className="bg-transparent p-0 *:data-[slot=tabs-indicator]:rounded-lg *:data-[slot=tabs-indicator]:bg-accent *:data-[slot=tabs-indicator]:shadow-none">
               <TabsTab className="rounded-lg" value="preview">
                 Preview
               </TabsTab>

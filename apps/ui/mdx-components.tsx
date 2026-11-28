@@ -318,7 +318,7 @@ export const mdxComponents = {
   }: React.ComponentProps<typeof TabsList>) => (
     <TabsList
       className={cn(
-        "bg-transparent p-0 *:data-[slot=tab-indicator]:rounded-lg *:data-[slot=tab-indicator]:bg-accent *:data-[slot=tab-indicator]:shadow-none",
+        "bg-transparent p-0 *:data-[slot=tabs-indicator]:rounded-lg *:data-[slot=tabs-indicator]:bg-accent *:data-[slot=tabs-indicator]:shadow-none",
         className,
       )}
       {...props}

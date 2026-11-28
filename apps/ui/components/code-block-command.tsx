@@ -70,7 +70,7 @@ export function CodeBlockCommand({
             icon={ComputerTerminal02Icon}
             strokeWidth={2}
           />
-          <TabsList className="bg-transparent p-0 *:data-[slot=tab-indicator]:rounded-lg *:data-[slot=tab-indicator]:bg-accent *:data-[slot=tab-indicator]:shadow-none">
+          <TabsList className="bg-transparent p-0 *:data-[slot=tabs-indicator]:rounded-lg *:data-[slot=tabs-indicator]:bg-accent *:data-[slot=tabs-indicator]:shadow-none">
             {Object.entries(tabs).map(([key]) => {
               return (
                 <TabsTab className="rounded-lg" key={key} value={key}>

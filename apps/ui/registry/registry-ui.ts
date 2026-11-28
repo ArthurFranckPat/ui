@@ -526,7 +526,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
   },
   {
-    dependencies: ["@base-ui/react"],
+    dependencies: ["@ui-sdk/react"],
     files: [
       {
         path: "ui/popover.tsx",
@@ -690,7 +690,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
   },
   {
-    dependencies: ["@base-ui/react"],
+    dependencies: ["@ui-sdk/react"],
     files: [
       {
         path: "ui/switch.tsx",
@@ -712,7 +712,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
   },
   {
-    dependencies: ["@base-ui/react"],
+    dependencies: ["@ui-sdk/react"],
     files: [
       {
         path: "ui/tabs.tsx",

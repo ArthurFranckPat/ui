@@ -1,6 +1,5 @@
 "use client";
 
-import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import {
   type SegmentedControlSize,
   segmentedControlIndicatorSurfaceClassName,
@@ -8,6 +7,13 @@ import {
   segmentedControlItemSizeClassNames,
 } from "@coss/ui/components/segmented-control";
 import { cn } from "@coss/ui/lib/utils";
+import {
+  TabsIndicator as TabsIndicatorPrimitive,
+  TabsList as TabsListPrimitive,
+  TabsPanel as TabsPanelPrimitive,
+  Tabs as TabsPrimitive,
+  TabsTab as TabsTabPrimitive,
+} from "@ui-sdk/react/tabs";
 import * as React from "react";
 
 type TabsVariant = "default" | "underline";
@@ -16,12 +22,16 @@ type TabsSize = SegmentedControlSize;
 const TabsListContext: React.Context<TabsSize> =
   React.createContext<TabsSize>("default");
 
+type WithStringClassName<P> = Omit<P, "className"> & { className?: string };
+
 export function Tabs({
   className,
   ...props
-}: TabsPrimitive.Root.Props): React.ReactElement {
+}: WithStringClassName<
+  React.ComponentProps<typeof TabsPrimitive>
+>): React.ReactElement {
   return (
-    <TabsPrimitive.Root
+    <TabsPrimitive
       className={cn(
         "flex flex-col gap-2 data-[orientation=vertical]:flex-row",
         className,
@@ -38,12 +48,15 @@ export function TabsList({
   className,
   children,
   ...props
-}: TabsPrimitive.List.Props & {
+}: WithStringClassName<
+  Omit<React.ComponentProps<typeof TabsListPrimitive>, "children">
+> & {
+  children?: React.ReactNode;
   size?: TabsSize;
   variant?: TabsVariant;
 }): React.ReactElement {
   return (
-    <TabsPrimitive.List
+    <TabsListPrimitive
       className={cn(
         "relative z-0 flex w-fit items-center justify-center gap-x-0.5 text-muted-foreground",
         "data-[orientation=vertical]:flex-col",
@@ -59,16 +72,15 @@ export function TabsList({
       <TabsListContext.Provider value={size}>
         {children}
       </TabsListContext.Provider>
-      <TabsPrimitive.Indicator
+      <TabsIndicatorPrimitive
         className={cn(
-          "absolute bottom-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) -translate-y-(--active-tab-bottom) transition-[width,translate] duration-200 ease-in-out motion-reduce:transition-none",
+          "absolute bottom-0 left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) -translate-y-(--active-tab-bottom) transition-[width,height,translate] duration-200 ease-in-out data-[activation-direction=none]:transition-none motion-reduce:transition-none",
           variant === "underline"
             ? "z-10 bg-primary data-[orientation=horizontal]:h-0.5 data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:-translate-x-px data-[orientation=horizontal]:translate-y-px"
             : cn("-z-1", segmentedControlIndicatorSurfaceClassName),
         )}
-        data-slot="tab-indicator"
       />
-    </TabsPrimitive.List>
+    </TabsListPrimitive>
   );
 }
 
@@ -76,16 +88,16 @@ export function TabsTab({
   className,
   size,
   ...props
-}: TabsPrimitive.Tab.Props & {
+}: WithStringClassName<React.ComponentProps<typeof TabsTabPrimitive>> & {
   size?: TabsSize;
 }): React.ReactElement {
   const contextSize: TabsSize = React.useContext(TabsListContext);
   const resolvedSize: TabsSize = size ?? contextSize;
 
   return (
-    <TabsPrimitive.Tab
+    <TabsTabPrimitive
       className={cn(
-        "relative flex shrink-0 grow cursor-pointer items-center justify-center whitespace-nowrap rounded-md border border-transparent font-medium text-base outline-none transition-[color,background-color,box-shadow] hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start data-active:text-foreground data-disabled:opacity-64 sm:text-sm",
+        "relative flex shrink-0 grow cursor-pointer items-center justify-center whitespace-nowrap rounded-md border border-transparent font-medium text-base outline-none transition-[color,background-color,box-shadow] hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start data-selected:text-foreground data-disabled:opacity-64 sm:text-sm",
         segmentedControlItemLayoutClassName,
         segmentedControlItemSizeClassNames[resolvedSize],
         className,
@@ -100,18 +112,18 @@ export function TabsTab({
 export function TabsPanel({
   className,
   ...props
-}: TabsPrimitive.Panel.Props): React.ReactElement {
+}: WithStringClassName<
+  React.ComponentProps<typeof TabsPanelPrimitive>
+>): React.ReactElement {
   return (
-    <TabsPrimitive.Panel
+    <TabsPanelPrimitive
       className={cn("flex-1 outline-none", className)}
-      data-slot="tabs-content"
       {...props}
     />
   );
 }
 
 export {
-  TabsPrimitive,
   TabsTab as TabsTrigger,
   TabsPanel as TabsContent,
   type TabsSize,

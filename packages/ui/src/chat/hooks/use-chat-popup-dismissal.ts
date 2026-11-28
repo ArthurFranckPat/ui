@@ -18,7 +18,7 @@ export function useChatPopupDismissal(
     const ownerDocument = trigger.ownerDocument;
     const onScrollInput = (event: Event): void => {
       if (!(event.target instanceof Element)) return;
-      if (event.target.closest('[role="menu"], [data-slot="popover-popup"]'))
+      if (event.target.closest('[role="menu"], [data-slot="popover-content"]'))
         return;
       if (event instanceof KeyboardEvent) {
         if (

@@ -1,5 +1,6 @@
 {
   "lockfileVersion": 1,
+  "configVersion": 0,
   "workspaces": {
     "": {
       "name": "cosscom",
@@ -38,6 +39,23 @@
         "@types/react": "19.2.6",
         "@types/react-dom": "19.2.3",
         "tailwindcss": "^4.1.17",
+        "typescript": "^5.9.3",
+      },
+    },
+    "apps/examples/economist": {
+      "name": "@examples/economist",
+      "version": "0.1.0",
+      "dependencies": {
+        "@coss/economist": "workspace:*",
+        "next": "16.4.6",
+        "react": "19.2.6",
+        "react-dom": "19.2.6",
+      },
+      "devDependencies": {
+        "@coss/typescript-config": "workspace:*",
+        "@types/node": "^24.10.1",
+        "@types/react": "19.2.6",
+        "@types/react-dom": "19.2.3",
         "typescript": "^5.9.3",
       },
     },
@@ -111,6 +129,8 @@
         "@hugeicons/react": "^1.1.1",
         "@remixicon/react": "^4.7.0",
         "@tanstack/react-table": "^9.2.4",
+        "@ui-sdk/core": "0.1.0-beta.17",
+        "@ui-sdk/react": "0.1.0-beta.17",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "date-fns": "^4.1.0",
@@ -166,6 +186,28 @@
         "typescript": "^5.9.3",
       },
     },
+    "packages/economist": {
+      "name": "@coss/economist",
+      "version": "0.0.0",
+      "dependencies": {
+        "@ui-sdk/react": "0.1.0-beta.17",
+      },
+      "devDependencies": {
+        "@coss/typescript-config": "workspace:*",
+        "@happy-dom/global-registrator": "^21.0.4",
+        "@types/node": "^24.10.1",
+        "@types/react": "^19.2.6",
+        "@types/react-dom": "^19.2.3",
+        "bun-types": "^1.3.4",
+        "react": "^19.2.6",
+        "react-dom": "^19.2.6",
+        "typescript": "^5.9.3",
+      },
+      "peerDependencies": {
+        "react": "^19.2.6",
+        "react-dom": "^19.2.6",
+      },
+    },
     "packages/typescript-config": {
       "name": "@coss/typescript-config",
       "version": "0.0.0",
@@ -179,6 +221,8 @@
         "@hugeicons/core-free-icons": "^2.0.0",
         "@hugeicons/react": "^1.1.1",
         "@shikijs/transformers": "^3.15.0",
+        "@ui-sdk/core": "0.1.0-beta.17",
+        "@ui-sdk/react": "0.1.0-beta.17",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^0.555.0",
@@ -302,6 +346,8 @@
 
     "@bundled-es-modules/statuses": ["@bundled-es-modules/statuses@1.0.1", "", { "dependencies": { "statuses": "2.0.2" } }, "sha512-yn7BklA5acgcBr+7w064fGV+SGIFySjCKpqjcWgBAIfrAkY+4GQTJJHQMeT3V/sgz23VTEVV8TtOmkvJAhFVfg=="],
 
+    "@coss/economist": ["@coss/economist@workspace:packages/economist"],
+
     "@coss/typescript-config": ["@coss/typescript-config@workspace:packages/typescript-config"],
 
     "@coss/ui": ["@coss/ui@workspace:packages/ui"],
@@ -387,6 +433,8 @@
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.25.12", "", { "os": "win32", "cpu": "x64" }, "sha512-alJC0uCZpTFrSL0CCDjcgleBXPnCrEAhTBILpeAp7M/OFgoqtAetfBzX0xM00MUsVVPpVjlPuMbREqnZCXaTnA=="],
 
     "@examples/calcom": ["@examples/calcom@workspace:apps/examples/calcom"],
+
+    "@examples/economist": ["@examples/economist@workspace:apps/examples/economist"],
 
     "@floating-ui/core": ["@floating-ui/core@1.8.0", "", { "dependencies": { "@floating-ui/utils": "^0.2.12" } }, "sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ=="],
 
@@ -1023,6 +1071,10 @@
     "@types/whatwg-mimetype": ["@types/whatwg-mimetype@3.0.2", "", {}, "sha512-c2AKvDT8ToxLIOUlN51gTiHXflsfIFisS4pO7pDPoKouJCESkhZnEy623gwP9laCy5lnLDAw1vAzu2vM2YLOrA=="],
 
     "@types/ws": ["@types/ws@8.18.2", "", { "dependencies": { "@types/node": "*" } }, "sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w=="],
+
+    "@ui-sdk/core": ["@ui-sdk/core@0.1.0-beta.17", "", {}, "sha512-wBWNqT0Qf1sE6fqD1XuBnSGBFcY6+cek1z7rKl/r4j2bsv2or9i7z44PLy0J9hmflm3IJ5MLW0P4ur2H9BCIvg=="],
+
+    "@ui-sdk/react": ["@ui-sdk/react@0.1.0-beta.17", "", { "peerDependencies": { "@types/react": ">=19.2.10", "@ui-sdk/core": "^0.1.0-beta.17", "react": ">=19", "react-dom": ">=19" }, "optionalPeers": ["@types/react"] }, "sha512-oAJu+/e8woA5gboO28nm3aiO2qZbjccGc8hukCijSz3biX71AYBw8mo14HkMAZUuPlbSnzVAuNYQMaW0z8vsrw=="],
 
     "@ungap/structured-clone": ["@ungap/structured-clone@1.3.0", "", {}, "sha512-WmoN8qaIAo7WTYWbAZuG8PYEhn5fkz7dZrqTBZ7dtt//lL2Gwms1IcnQ5yHqjDfX8Ft5j4YzDM23f87zBfDe9g=="],
 

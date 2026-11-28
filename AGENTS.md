@@ -11,3 +11,7 @@ The comprehensive agent guidelines for this repository are located in:
 ## Typography
 
 Set type per the [Cal Sans font guide](packages/ui/src/fonts/font-guide.md): no added letter-spacing, `font-optical-sizing: auto` instead of a hard-coded `opsz`, one `GEOM` value per role, no synthesized bold or italic, and typeset punctuation (’ – − “ ”) in UI strings.
+
+## Browser
+
+No Chromium and no Playwright. Do not install, download, or drive a browser (Chromium, Chrome for Testing, Playwright, Puppeteer) on the host, and do not add them as project dependencies. Verify browser-facing work from the rendered HTML and the DOM tests, and ask for a screenshot when the result is visual.

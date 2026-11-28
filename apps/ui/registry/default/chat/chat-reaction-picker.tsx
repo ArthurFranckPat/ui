@@ -77,8 +77,6 @@ export function ChatReactionPicker({
         side="top"
         align={popupAlign}
         aria-label={popupLabel}
-        initialFocus={(interaction) => interaction === "keyboard"}
-        finalFocus={(interaction) => interaction === "keyboard"}
         className="transform-gpu rounded-full before:rounded-full **:data-[slot=popover-viewport]:p-1"
       >
         <div className="flex">

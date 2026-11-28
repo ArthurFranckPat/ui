@@ -619,7 +619,7 @@
     },
     {
       "dependencies": [
-        "@base-ui/react"
+        "@ui-sdk/react"
       ],
       "files": [
         {
@@ -806,7 +806,7 @@
     },
     {
       "dependencies": [
-        "@base-ui/react"
+        "@ui-sdk/react"
       ],
       "files": [
         {
@@ -832,7 +832,7 @@
     },
     {
       "dependencies": [
-        "@base-ui/react"
+        "@ui-sdk/react"
       ],
       "files": [
         {
